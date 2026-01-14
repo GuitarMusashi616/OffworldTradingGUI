@@ -26,6 +26,7 @@ class Gui:
         self.wallet = wallet
         self.inventory = inventory
         self.qty_labels: Dict[Resource, tk.Label] = {}
+        self.price_labels: Dict[Resource, tk.Label] = {}
         self.images: Dict[Resource, tk.PhotoImage] = {}
 
         self.root.title("Offworld Trading Market")
@@ -96,6 +97,7 @@ class Gui:
             
         price_lbl = tk.Label(self.root, text=f"${price}", fg="#4caf50", bg="#1e1e1e", font=("Segoe UI", 11))
         price_lbl.grid(row=row, column=1, padx=5, pady=4)
+        self.price_labels[resource] = price_lbl
 
         # 3. Sell Button (-)
         sell_btn = tk.Label(self.root, text="-", fg="#ff5252", bg="#1e1e1e", font=("Segoe UI", 16, "bold"), cursor="hand2")
@@ -129,3 +131,7 @@ class Gui:
             
         self.qty_labels[resource].configure(text=str(self.inventory.get_quantity(resource)))
         self.cash_label.configure(text=f"Cash: ${self.wallet.cash}")
+
+        for res, label in self.price_labels.items():
+            price = self.market_prices.get_price(res, 1)
+            label.configure(text=f"${price}")
