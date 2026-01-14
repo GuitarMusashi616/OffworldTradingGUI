@@ -1,10 +1,10 @@
 # pyright: strict
 
 from typing import List
-from IBuyListener import IBuyListener
-from IBuySellEvents import IBuySellEvents
-from IBuySellSubscribable import IBuySellSubscribable
-from ISellListener import ISellListener
+from interfaces.IBuyListener import IBuyListener
+from interfaces.IBuySellEvents import IBuySellEvents
+from interfaces.IBuySellSubscribable import IBuySellSubscribable
+from interfaces.ISellListener import ISellListener
 from Resource import Resource
 
 class BuySellEventsBus(IBuySellEvents, IBuySellSubscribable):

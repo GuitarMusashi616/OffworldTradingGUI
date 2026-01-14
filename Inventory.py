@@ -1,6 +1,6 @@
 # pyright: strict
 
-from IInventory import IInventory
+from interfaces.IInventory import IInventory
 from Resource import Resource
 
 class Inventory(IInventory):

@@ -13,10 +13,10 @@ except ImportError:
     HAS_PIL = False
 
 from Resource import Resource
-from IMarketPrices import IMarketPrices
-from IBuySellEvents import IBuySellEvents
-from IWallet import IWallet
-from IInventory import IInventory
+from interfaces.IMarketPrices import IMarketPrices
+from interfaces.IBuySellEvents import IBuySellEvents
+from interfaces.IWallet import IWallet
+from interfaces.IInventory import IInventory
 
 class Gui:
     def __init__(self, root: tk.Tk, market_prices: IMarketPrices, buy_sell_events: IBuySellEvents, wallet: IWallet, inventory: IInventory):

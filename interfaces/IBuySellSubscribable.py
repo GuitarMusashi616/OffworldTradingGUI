@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
-from IBuyListener import IBuyListener
-from ISellListener import ISellListener
+from interfaces.IBuyListener import IBuyListener
+from interfaces.ISellListener import ISellListener
 
 class IBuySellSubscribable(ABC):
     @abstractmethod

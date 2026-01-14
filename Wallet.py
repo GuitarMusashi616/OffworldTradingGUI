@@ -1,6 +1,6 @@
 # pyright: strict
 
-from IWallet import IWallet
+from interfaces.IWallet import IWallet
 
 
 class Wallet(IWallet):

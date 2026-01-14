@@ -1,6 +1,6 @@
 # pyright: strict
 
-from IMarketPrices import IMarketPrices
+from interfaces.IMarketPrices import IMarketPrices
 from Resource import Resource
 
 class FixedMarketPrices(IMarketPrices):

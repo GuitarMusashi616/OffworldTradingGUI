@@ -1,12 +1,10 @@
 # pyright: strict
 
-from IBuyListener import IBuyListener
-from IMarketPrices import IMarketPrices
-from ISellListener import ISellListener
+from interfaces.IDynamicMarketPrices import IDynamicMarketPrices
 from Resource import Resource
 import math
 
-class DynamicMarketPrices(IMarketPrices, IBuyListener, ISellListener):
+class DynamicMarketPrices(IDynamicMarketPrices):
     def __init__(self):
         self.prices = {
             Resource.POWER: 40,
@@ -24,23 +22,30 @@ class DynamicMarketPrices(IMarketPrices, IBuyListener, ISellListener):
             Resource.ELECTRONICS: 100
         }
 
-    def on_sell(self, resource: Resource, amount: int):
-        pass
+    def on_confirmed_sell(self, resource: Resource, amount: int):
+        self.prices[resource] -= self.get_marginal_increase(resource, amount)
     
-    def on_buy(self, resource: Resource, amount: int):
+    def on_confirmed_buy(self, resource: Resource, amount: int):
+        self.prices[resource] += self.get_marginal_increase(resource, amount)
+    
+    def get_marginal_increase(self, resource: Resource, amount: int):
         if self.prices[resource] <= 10:
             units_per_dollar_increase = 40/self.prices[resource]
-            self.prices[resource] += math.floor(amount / units_per_dollar_increase)
-            return
+            return math.floor(amount / units_per_dollar_increase)
 
         if self.prices[resource] <= 100:
             units_per_dollar_increase = 40/(0.1*self.prices[resource]+10)
-            self.prices[resource] += math.floor(amount / units_per_dollar_increase)
-            return
+            return math.floor(amount / units_per_dollar_increase)
+            
 
         units_per_dollar_increase = 40/(0.01*self.prices[resource]+20)
-        self.prices[resource] += math.floor(amount / units_per_dollar_increase)
-
-
+        return math.floor(amount / units_per_dollar_increase)
+    
     def get_price(self, resource: Resource, amount: int = 1) -> int:
         return self.prices[resource] * amount
+    
+    def get_max_buyable(self, resource: Resource, cash: int) -> int:
+        if cash <= 0:
+            return 0
+
+        return cash // self.prices[resource]
