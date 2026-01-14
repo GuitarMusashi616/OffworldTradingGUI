@@ -1,25 +1,26 @@
 # pyright: strict
 
+from Cash import Cash
 from interfaces.IMarketPrices import IMarketPrices
 from Resource import Resource
 
 class FixedMarketPrices(IMarketPrices):
     def __init__(self):
         self.prices = {
-            Resource.POWER: 40,
-            Resource.WATER: 20,
-            Resource.FOOD: 60,
-            Resource.OXYGEN: 40,
-            Resource.FUEL: 40,
-            Resource.ALUMINUM: 20,
-            Resource.IRON: 20,
-            Resource.STEEL: 60,
-            Resource.CARBON: 20,
-            Resource.SILICON: 20,
-            Resource.CHEMICALS: 80,
-            Resource.GLASS: 80,
-            Resource.ELECTRONICS: 100
+            Resource.POWER: Cash(40),
+            Resource.WATER: Cash(20),
+            Resource.FOOD: Cash(60),
+            Resource.OXYGEN: Cash(40),
+            Resource.FUEL: Cash(40),
+            Resource.ALUMINUM: Cash(20),
+            Resource.IRON: Cash(20),
+            Resource.STEEL: Cash(60),
+            Resource.CARBON: Cash(20),
+            Resource.SILICON: Cash(20),
+            Resource.CHEMICALS: Cash(80),
+            Resource.GLASS: Cash(80),
+            Resource.ELECTRONICS: Cash(100)
         }
 
-    def get_price(self, resource: Resource, amount: int = 1) -> int:
+    def get_price(self, resource: Resource, amount: int = 1) -> Cash:
         return self.prices[resource] * amount

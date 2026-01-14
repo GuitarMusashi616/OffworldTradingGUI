@@ -46,7 +46,7 @@ class Gui:
         # Cash Indicator
         self.cash_label = tk.Label(
             self.root, 
-            text=f"Cash: ${self.wallet.cash}", 
+            text=f"Cash: {self.wallet.cash.to_currency_string_int()}", 
             fg="#4caf50", 
             bg="#1e1e1e", 
             font=("Segoe UI", 12, "bold")
@@ -90,12 +90,9 @@ class Gui:
         icon_lbl.grid(row=row, column=0, padx=5, pady=4)
 
         # 2. Price
-        try:
-            price = self.market_prices.get_price(resource, 1)
-        except Exception:
-            price = 0
+        price = self.market_prices.get_price(resource, 1)
             
-        price_lbl = tk.Label(self.root, text=f"${price}", fg="#4caf50", bg="#1e1e1e", font=("Segoe UI", 11))
+        price_lbl = tk.Label(self.root, text=f"{price.to_currency_string_int()}", fg="#4caf50", bg="#1e1e1e", font=("Segoe UI", 11))
         price_lbl.grid(row=row, column=1, padx=5, pady=4)
         self.price_labels[resource] = price_lbl
 
@@ -113,25 +110,25 @@ class Gui:
         # 5. Buy Button (+)
         buy_btn = tk.Label(self.root, text="+", fg="#448aff", bg="#1e1e1e", font=("Segoe UI", 16, "bold"), cursor="hand2")
         buy_btn.grid(row=row, column=4, padx=10, pady=4)
-        buy_btn.bind("<Button-1>", lambda e, r=resource: self._handle_click(e, r, is_buy=True))
+        buy_btn.bind("<Button-1>", lambda e, r=resource: self._handle_click(e, r, is_buy=True)) # type: ignore
 
-    def _handle_click(self, event, resource: Resource, is_buy: bool):
+    def _handle_click(self, event, resource: Resource, is_buy: bool): # type: ignore
         amount = 10
         # Check modifiers: Shift=0x1, Ctrl=0x4 (standard masks)
-        if event.state & 0x0001: 
+        if event.state & 0x0001:  # type: ignore
             amount = 100
-        elif event.state & 0x0004:
+        elif event.state & 0x0004: # type: ignore
             amount = 1
             
-        current_qty = self.inventory.get_quantity(resource)
+        # current_qty = self.inventory.get_quantity(resource)
         if is_buy:
             self.buy_sell_events.on_buy(resource, amount)
         else:
             self.buy_sell_events.on_sell(resource, amount)
             
         self.qty_labels[resource].configure(text=str(self.inventory.get_quantity(resource)))
-        self.cash_label.configure(text=f"Cash: ${self.wallet.cash}")
+        self.cash_label.configure(text=f"Cash: {self.wallet.cash.to_currency_string_int()}")
 
         for res, label in self.price_labels.items():
             price = self.market_prices.get_price(res, 1)
-            label.configure(text=f"${price}")
+            label.configure(text=f"{price.to_currency_string_int()}")

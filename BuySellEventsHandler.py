@@ -1,3 +1,4 @@
+from Cash import Cash
 from interfaces.IBuyListener import IBuyListener
 from interfaces.IBuySellEvents import IBuySellEvents
 from interfaces.IInventory import IInventory
@@ -28,7 +29,7 @@ class BuySellEventsHandler(IBuyListener, ISellListener):
         self.inventory.set_quantity(resource, quantity + amount)
         total_cost = self.market_prices.get_price(resource, amount)
         self.wallet.cash -= total_cost
-        print(f"Buying {amount}x {resource.name} for ${total_cost: .2f}")
+        print(f"Buying {amount}x {resource.name} for {total_cost.to_currency_string()}")
         self.market_prices.on_confirmed_buy(resource, amount)
 
     def on_sell(self, resource: Resource, amount: int):
@@ -42,7 +43,7 @@ class BuySellEventsHandler(IBuyListener, ISellListener):
         total_cost = self.market_prices.get_price(resource, -amount)
         self.inventory.set_quantity(resource, quantity - amount)
         self.wallet.cash += total_cost
-        print(f"Selling {amount}x {resource.name} to sell for ${total_cost: .2f}")
+        print(f"Selling {amount}x {resource.name} to sell for {total_cost.to_currency_string()}")
         self.market_prices.on_confirmed_sell(resource, amount)
 
     

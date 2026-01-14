@@ -9,6 +9,8 @@ class Cash:
             # Convert to string first to avoid float precision artifacts
             self._d = Decimal(str(value)) if isinstance(value, float) else Decimal(value)
 
+    def get_dec(self):
+        return self._d
     # --- Display Methods ---
     def to_int(self):
         """Returns the integer value (truncated)."""
@@ -18,6 +20,10 @@ class Cash:
         """Returns string formatted as $0.00"""
         quantized = self._d.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         return f"${quantized:,.2f}"
+
+    def to_currency_string_int(self):
+        """Returns string formatted as $0.00"""
+        return f"${int(self._d)}"
 
     def __repr__(self):
         return f"Cash({self._d})"
@@ -78,3 +84,7 @@ class Cash:
         
     def __ge__(self, other):
         return self._d >= self._convert(other)
+
+    def __format__(self, format_spec):
+        # Delegates formatting (e.g., ".2f") to the internal Decimal object
+        return format(self._d, format_spec)

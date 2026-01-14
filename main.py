@@ -25,7 +25,7 @@ def main():
 if __name__ == "__main__":
 
     # test_case()
-    # main()
-    TestRunner().run()
+    main()
+    # TestRunner().run()
 
 
